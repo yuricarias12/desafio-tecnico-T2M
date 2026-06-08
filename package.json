@@ -1,0 +1,44 @@
+{
+  "name": "biblioteca-digital-qa",
+  "version": "1.0.0",
+  "description": "Suite de automação de testes para a API Biblioteca Digital — Controller Books",
+  "scripts": {
+    "test":           "jest --runInBand --forceExit",
+    "test:e2e":       "jest tests/e2e --runInBand --forceExit",
+    "test:schema":    "jest tests/schema --runInBand --forceExit",
+    "test:negative":  "jest tests/negative --runInBand --forceExit",
+    "test:integration":"jest tests/integration --runInBand --forceExit",
+    "test:coverage":  "jest --coverage --runInBand --forceExit",
+    "test:watch":     "jest --watch",
+    "report":         "allure generate allure-results --clean && allure open",
+    "report:generate":"allure generate allure-results --clean -o allure-report",
+    "lint":           "eslint tests/ --ext .js"
+  },
+  "dependencies": {
+    "supertest": "^6.3.4",
+    "dotenv":    "^16.3.1"
+  },
+  "devDependencies": {
+    "jest":          "^29.7.0",
+    "jest-junit":    "^16.0.0",
+    "ajv":           "^8.12.0",
+    "ajv-formats":   "^2.1.1"
+  },
+  "jest": {
+    "testEnvironment":    "node",
+    "testTimeout":        30000,
+    "verbose":            true,
+    "testPathPattern":    "tests/.*\\.test\\.js$",
+    "reporters": [
+      "default",
+      ["jest-junit", {
+        "outputDirectory": "./junit-results",
+        "outputName":      "junit.xml",
+        "classNameTemplate": "{classname}",
+        "titleTemplate":     "{title}"
+      }]
+    ],
+    "collectCoverageFrom": ["tests/**/*.js"],
+    "coverageDirectory":   "coverage"
+  }
+}
